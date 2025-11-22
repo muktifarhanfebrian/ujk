@@ -1,0 +1,230 @@
+/* style.css */
+/* Aturan untuk Layout Utama yang Konsisten */
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.main-container {
+  display: flex;
+  flex: 1; /* Ini memaksa container untuk meregang mengisi sisa ruang */
+  border: 1px solid black;
+  margin: 10px;
+}
+
+.sidebar {
+  width: 250px;
+  flex-shrink: 0; /* Tambahkan baris ini */
+  border-right: 1px solid black;
+  background-color: #f8f9fa;
+}
+
+.sidebar-menu .dropdown-arrow {
+  float: right;
+  font-size: 1em;
+  margin-left: 8px;
+  transition: transform 0.2s;
+}
+/* Rotasi panah ke atas saat aktif */
+.sidebar-menu .has-submenu.open > a .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+.logo-section {
+  padding: 10px;
+  border-bottom: 1px solid black;
+  text-align: center;
+}
+
+/* Menghilangkan dekorasi link default pada logo dan nama perusahaan */
+.logo-section-link,
+.company-name-link {
+  text-decoration: none;
+  color: inherit; /* Mengambil warna dari elemen induk */
+}
+
+.company-logo {
+  width: 80px; /* Ukuran logo disesuaikan */
+  height: auto;
+  display: block;
+  margin: 0 auto 5px auto;
+}
+
+.logo-text {
+  font-size: 0.9em;
+}
+
+.sidebar-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-menu li {
+  padding: 8px 15px;
+  border-bottom: 1px solid black; /* Garis bawah untuk setiap item menu */
+}
+
+.sidebar-menu li:last-child {
+  border-bottom: none; /* Hapus border bawah untuk item terakhir jika tidak ada sub-menu */
+}
+
+.sidebar-menu a {
+  text-decoration: none;
+  color: black;
+  display: block;
+}
+
+.sidebar-menu .has-submenu {
+  position: relative;
+  padding-bottom: 0; /* Override default padding untuk item dengan sub-menu */
+}
+
+.sidebar-menu .submenu {
+  display: none; /* Sembunyikan submenu secara default */
+  list-style: disc;
+  padding-left: 30px; /* Beri sedikit indentasi */
+  margin-top: 5px;
+  background-color: #f8f9fa; /* Beri sedikit warna latar berbeda */
+  border-radius: 4px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.sidebar-menu .submenu.show {
+  display: block; /* Tampilkan submenu saat memiliki class 'show' */
+}
+
+.sidebar-menu .submenu li {
+  border-bottom: none; /* Hapus border untuk item sub-menu */
+  padding: 3px 0;
+}
+
+.sidebar-menu .login-section .login-submenu {
+  list-style: none;
+  padding-left: 20px;
+  margin: 5px 0;
+}
+
+.sidebar-menu .login-section .login-submenu li {
+  border-bottom: none;
+  padding: 3px 0;
+}
+
+.content-area {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.header-content {
+  border-bottom: 1px solid black;
+  display: flex;
+  flex-direction: column;
+}
+
+.company-name {
+  padding: 10px;
+  text-align: left;
+  font-size: 2.5em; /* Ukuran font lebih besar */
+  font-weight: bold;
+  color: #8b4513; /* Warna coklat */
+  text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.3); /* Efek timbul */
+  background-color: #f5deb3; /* Warna latar belakang */
+  background-image: linear-gradient(to bottom, #f5deb3, #d2b48c); /* Gradient */
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-left: 20px; /* Sesuaikan padding */
+}
+
+.top-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  border-top: 1px solid black; /* Garis di bawah nama perusahaan */
+}
+
+.top-nav li {
+  flex-grow: 1; /* Agar item menu memenuhi lebar yang tersedia */
+  text-align: center;
+  border-right: 1px solid black;
+}
+
+.top-nav li:last-child {
+  border-right: none;
+}
+
+/* Efek Hover untuk Navigasi Atas */
+.top-nav a {
+  position: relative; /* Diperlukan untuk posisi garis bawah */
+  text-decoration: none; /* Hapus garis bawah default */
+  color: black;
+  display: block;
+  padding: 8px 15px;
+  padding-bottom: 5px; /* Beri sedikit ruang untuk garis bawah */
+}
+
+.top-nav a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  display: block;
+  margin-top: 5px;
+  right: 0;
+  background: #0d6efd; /* Warna garis bawah, bisa diganti */
+  transition: width 0.3s ease; /* Animasi saat muncul */
+  -webkit-transition: width 0.3s ease;
+}
+
+.top-nav a:hover::after {
+  width: 100%;
+  left: 0;
+  background: #0d6efd; /* Warna garis bawah saat hover */
+}
+
+.top-nav li.active a {
+  text-decoration: underline; /* Garis bawah untuk "About us" */
+}
+
+.main-content {
+  flex-grow: 1;
+  padding: 20px;
+}
+
+.carousel-item {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* Ini adalah 9 / 16 * 100% = 56.25% */
+  height: 0;
+  overflow: hidden; /* Penting untuk menjaga gambar tetap di dalam */
+  margin-bottom: 20px; /* Spasi di bawah setiap gambar */
+}
+
+.carousel-item img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ini memastikan gambar mengisi seluruh kotak tanpa distorsi */
+  object-position: center; /* Fokuskan bagian tengah gambar */
+}
+
+.footer {
+  text-align: right;
+  padding: 10px;
+  border-top: 1px solid black;
+  font-size: 0.8em;
+  margin: 10px; /* Margin agar sejajar dengan border luar */
+  margin-top: 0; /* Hapus margin atas */
+}
